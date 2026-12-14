@@ -4,6 +4,13 @@ import { customerForm } from './customers.js';
 
 const r2 = (n) => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
 
+// money fields: no minus, plus or exponent characters (typed or pasted)
+function noNeg(el) {
+  el.addEventListener('beforeinput', (e) => { if (e.data && /[-+eE]/.test(e.data)) e.preventDefault(); });
+  el.addEventListener('keydown', (e) => { if (['-', '+', 'e', 'E'].includes(e.key)) e.preventDefault(); });
+  el.addEventListener('change', () => { if (Number(el.value) < 0 || el.value === '-') { el.value = '0'; el.dispatchEvent(new Event('input')); } });
+  return el;
+}
 export async function render(page) {
   const cat = await get('/catalog');
   const cart = []; // {kind:'item', it, making} | {kind:'prod', p, qty}
@@ -12,7 +19,7 @@ export async function render(page) {
   const cur = Object.keys(cat.rates).sort((a, b) => (a === 'EGP' ? -1 : b === 'EGP' ? 1 : a.localeCompare(b)));
 
   const pickBox = h('div'), cartBox = h('div', { class: 'stack' }), payBox = h('div', { class: 'stack' }), totBox = h('div');
-  const discIn = inp({ type: 'number', min: 0, step: '0.01', value: '0', inputmode: 'decimal', oninput: totals });
+  const discIn = noNeg(inp({ type: 'number', min: 0, step: '0.01', value: '0', inputmode: 'decimal', oninput: totals }));
   let cust = select([], '');
   const custSel = () => {
     const s = select([['', L('Walk-in customer', 'عميل عابر')], ...cat.customers.map((c) => [c.c_id, `${fullName(c.c_first_name, c.c_last_name)} · ${typeLabel(c.c_type)}`])], cust.value || '', { 'aria-label': L('Customer', 'العميل') });
@@ -54,7 +61,7 @@ export async function render(page) {
     mount(cartBox, cart.map((l, i) => {
       const x = h('button', { class: 'btn sm icon ghost x', 'aria-label': L('Remove', 'حذف'), onclick: () => { cart.splice(i, 1); drawCart(); drawPicker(); } }, icon('x'));
       if (l.kind === 'item') {
-        const mk = inp({ type: 'number', min: 0, step: '1', value: l.making, inputmode: 'decimal', 'aria-label': L('Making charge', 'المصنعية'), oninput: () => { l.making = Number(mk.value || 0); totals(); } });
+        const mk = noNeg(inp({ type: 'number', min: 0, step: '1', value: l.making, inputmode: 'decimal', 'aria-label': L('Making charge', 'المصنعية'), oninput: () => { l.making = Number(mk.value || 0); totals(); } }));
         return h('div', { class: 'line' }, h('div', null, h('b', null, l.it.p_name), h('div', { class: 'sm mut' }, ltr(l.it.j_tag_no), ' · ', intf(l.it.j_gross_weight), L(' g × ', ' جم × '), money(l.it.m_sell_per_g))),
           x, field(L('Making charge (EGP)', 'المصنعية (ج.م)'), mk));
       }
@@ -67,7 +74,7 @@ export async function render(page) {
     mount(payBox, pays.map((p, i) => {
       const m = select(cat.methods.map((x) => [x, methodLabel(x)]), p.method, { 'aria-label': L('Method', 'الوسيلة'), onchange: () => { p.method = m.value; } });
       const c = select(cur, p.currency, { 'aria-label': L('Currency', 'العملة'), onchange: () => { p.currency = c.value; totals(); } });
-      const a = inp({ type: 'number', min: 0, step: '0.01', value: p.amount, inputmode: 'decimal', 'aria-label': L('Amount', 'المبلغ'), oninput: () => { p.amount = a.value; totals(); } });
+      const a = noNeg(inp({ type: 'number', min: 0, step: '0.01', value: p.amount, inputmode: 'decimal', 'aria-label': L('Amount', 'المبلغ'), oninput: () => { p.amount = a.value; totals(); } }));
       const fill = h('button', { class: 'btn sm', title: L('Fill the remaining amount', 'املأ المتبقي'), onclick: () => {
         const others = pays.reduce((s, q2, j) => s + (j === i ? 0 : r2(Number(q2.amount || 0) * cat.rates[q2.currency].rate)), 0);
         const left = Math.max(0, net() - others); p.amount = r2(left / cat.rates[p.currency].rate); drawPays(); totals();
