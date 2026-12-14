@@ -1,0 +1,1232 @@
+{
+ "CURRENCIES": {
+  "name": "CURRENCIES",
+  "columns": [
+   {
+    "name": "cu_code",
+    "type": "CHAR",
+    "size": "3",
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "cu_name",
+    "type": "VARCHAR",
+    "size": "50",
+    "notNull": true,
+    "pk": false
+   }
+  ],
+  "pk": [
+   "cu_code"
+  ],
+  "unique": [],
+  "fks": []
+ },
+ "EXCHANGE_RATES": {
+  "name": "EXCHANGE_RATES",
+  "columns": [
+   {
+    "name": "fx_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "fx_rate_to_egp",
+    "type": "DECIMAL",
+    "size": "18,6",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "fx_effective_date",
+    "type": "DATE",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "cu_code",
+    "type": "CHAR",
+    "size": "3",
+    "notNull": true,
+    "pk": false
+   }
+  ],
+  "pk": [
+   "fx_id"
+  ],
+  "unique": [
+   [
+    "cu_code",
+    "fx_effective_date"
+   ]
+  ],
+  "fks": [
+   {
+    "col": "cu_code",
+    "table": "CURRENCIES",
+    "refCol": "cu_code"
+   }
+  ]
+ },
+ "TRAVEL_AGENCIES": {
+  "name": "TRAVEL_AGENCIES",
+  "columns": [
+   {
+    "name": "ta_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "ta_name",
+    "type": "VARCHAR",
+    "size": "120",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "ta_contact_person",
+    "type": "VARCHAR",
+    "size": "100",
+    "notNull": false,
+    "pk": false
+   },
+   {
+    "name": "ta_commission_rate",
+    "type": "DECIMAL",
+    "size": "5,2",
+    "notNull": true,
+    "pk": false
+   }
+  ],
+  "pk": [
+   "ta_id"
+  ],
+  "unique": [],
+  "fks": []
+ },
+ "AGENCY_PHONES": {
+  "name": "AGENCY_PHONES",
+  "columns": [
+   {
+    "name": "ta_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "ta_phone_number",
+    "type": "VARCHAR",
+    "size": "25",
+    "notNull": true,
+    "pk": true
+   }
+  ],
+  "pk": [
+   "ta_id",
+   "ta_phone_number"
+  ],
+  "unique": [],
+  "fks": [
+   {
+    "col": "ta_id",
+    "table": "TRAVEL_AGENCIES",
+    "refCol": "ta_id"
+   }
+  ]
+ },
+ "VISITS": {
+  "name": "VISITS",
+  "columns": [
+   {
+    "name": "v_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "v_date",
+    "type": "DATE",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "v_arrival_time",
+    "type": "VARCHAR",
+    "size": "5",
+    "notNull": false,
+    "pk": false
+   },
+   {
+    "name": "v_nationality",
+    "type": "VARCHAR",
+    "size": "60",
+    "notNull": false,
+    "pk": false
+   },
+   {
+    "name": "v_party_size",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "ta_id",
+    "type": "INT",
+    "size": null,
+    "notNull": false,
+    "pk": false
+   }
+  ],
+  "pk": [
+   "v_id"
+  ],
+  "unique": [],
+  "fks": [
+   {
+    "col": "ta_id",
+    "table": "TRAVEL_AGENCIES",
+    "refCol": "ta_id"
+   }
+  ]
+ },
+ "CUSTOMERS": {
+  "name": "CUSTOMERS",
+  "columns": [
+   {
+    "name": "c_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "c_first_name",
+    "type": "VARCHAR",
+    "size": "60",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "c_last_name",
+    "type": "VARCHAR",
+    "size": "60",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "c_type",
+    "type": "VARCHAR",
+    "size": "25",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "c_passport_no",
+    "type": "VARCHAR",
+    "size": "20",
+    "notNull": false,
+    "pk": false
+   },
+   {
+    "name": "c_national_id",
+    "type": "VARCHAR",
+    "size": "20",
+    "notNull": false,
+    "pk": false
+   },
+   {
+    "name": "c_nationality",
+    "type": "VARCHAR",
+    "size": "60",
+    "notNull": false,
+    "pk": false
+   }
+  ],
+  "pk": [
+   "c_id"
+  ],
+  "unique": [],
+  "fks": []
+ },
+ "CUSTOMER_PHONES": {
+  "name": "CUSTOMER_PHONES",
+  "columns": [
+   {
+    "name": "c_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "c_phone_number",
+    "type": "VARCHAR",
+    "size": "25",
+    "notNull": true,
+    "pk": true
+   }
+  ],
+  "pk": [
+   "c_id",
+   "c_phone_number"
+  ],
+  "unique": [],
+  "fks": [
+   {
+    "col": "c_id",
+    "table": "CUSTOMERS",
+    "refCol": "c_id"
+   }
+  ]
+ },
+ "CUSTOMIZED_ORDERS": {
+  "name": "CUSTOMIZED_ORDERS",
+  "columns": [
+   {
+    "name": "co_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "co_engraved_text",
+    "type": "VARCHAR",
+    "size": "200",
+    "notNull": false,
+    "pk": false
+   },
+   {
+    "name": "co_order_date",
+    "type": "DATE",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "co_due_date",
+    "type": "DATE",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "co_status",
+    "type": "VARCHAR",
+    "size": "20",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "c_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   }
+  ],
+  "pk": [
+   "co_id"
+  ],
+  "unique": [],
+  "fks": [
+   {
+    "col": "c_id",
+    "table": "CUSTOMERS",
+    "refCol": "c_id"
+   }
+  ]
+ },
+ "EMPLOYEES": {
+  "name": "EMPLOYEES",
+  "columns": [
+   {
+    "name": "e_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "e_first_name",
+    "type": "VARCHAR",
+    "size": "60",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "e_second_name",
+    "type": "VARCHAR",
+    "size": "60",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "e_ssn",
+    "type": "VARCHAR",
+    "size": "20",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "e_role",
+    "type": "VARCHAR",
+    "size": "30",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "e_salary",
+    "type": "DECIMAL",
+    "size": "12,2",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "supervisor_id",
+    "type": "INT",
+    "size": null,
+    "notNull": false,
+    "pk": false
+   }
+  ],
+  "pk": [
+   "e_id"
+  ],
+  "unique": [
+   [
+    "e_ssn"
+   ]
+  ],
+  "fks": [
+   {
+    "col": "supervisor_id",
+    "table": "EMPLOYEES",
+    "refCol": "e_id"
+   }
+  ]
+ },
+ "EMPLOYEE_PHONES": {
+  "name": "EMPLOYEE_PHONES",
+  "columns": [
+   {
+    "name": "e_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "e_phone_number",
+    "type": "VARCHAR",
+    "size": "25",
+    "notNull": true,
+    "pk": true
+   }
+  ],
+  "pk": [
+   "e_id",
+   "e_phone_number"
+  ],
+  "unique": [],
+  "fks": [
+   {
+    "col": "e_id",
+    "table": "EMPLOYEES",
+    "refCol": "e_id"
+   }
+  ]
+ },
+ "CASH_DRAWER_SESSIONS": {
+  "name": "CASH_DRAWER_SESSIONS",
+  "columns": [
+   {
+    "name": "ds_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "ds_opened_at",
+    "type": "DATE",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "ds_closed_at",
+    "type": "DATE",
+    "size": null,
+    "notNull": false,
+    "pk": false
+   },
+   {
+    "name": "ds_opening_float",
+    "type": "DECIMAL",
+    "size": "12,2",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "e_id",
+    "type": "INT",
+    "size": null,
+    "notNull": false,
+    "pk": false
+   }
+  ],
+  "pk": [
+   "ds_id"
+  ],
+  "unique": [],
+  "fks": [
+   {
+    "col": "e_id",
+    "table": "EMPLOYEES",
+    "refCol": "e_id"
+   }
+  ]
+ },
+ "CASH_DRAWER_COUNTS": {
+  "name": "CASH_DRAWER_COUNTS",
+  "columns": [
+   {
+    "name": "dc_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "dc_counted_amount",
+    "type": "DECIMAL",
+    "size": "14,2",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "dc_expected_amount",
+    "type": "DECIMAL",
+    "size": "14,2",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "ds_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "cu_code",
+    "type": "CHAR",
+    "size": "3",
+    "notNull": true,
+    "pk": false
+   }
+  ],
+  "pk": [
+   "dc_id"
+  ],
+  "unique": [],
+  "fks": [
+   {
+    "col": "ds_id",
+    "table": "CASH_DRAWER_SESSIONS",
+    "refCol": "ds_id"
+   },
+   {
+    "col": "cu_code",
+    "table": "CURRENCIES",
+    "refCol": "cu_code"
+   }
+  ]
+ },
+ "SUPPLIERS": {
+  "name": "SUPPLIERS",
+  "columns": [
+   {
+    "name": "s_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "s_name",
+    "type": "VARCHAR",
+    "size": "120",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "s_type",
+    "type": "VARCHAR",
+    "size": "20",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "s_tax_no",
+    "type": "VARCHAR",
+    "size": "30",
+    "notNull": false,
+    "pk": false
+   }
+  ],
+  "pk": [
+   "s_id"
+  ],
+  "unique": [
+   [
+    "s_tax_no"
+   ]
+  ],
+  "fks": []
+ },
+ "SUPPLIER_PHONES": {
+  "name": "SUPPLIER_PHONES",
+  "columns": [
+   {
+    "name": "s_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "s_phone_number",
+    "type": "VARCHAR",
+    "size": "25",
+    "notNull": true,
+    "pk": true
+   }
+  ],
+  "pk": [
+   "s_id",
+   "s_phone_number"
+  ],
+  "unique": [],
+  "fks": [
+   {
+    "col": "s_id",
+    "table": "SUPPLIERS",
+    "refCol": "s_id"
+   }
+  ]
+ },
+ "PRODUCTS": {
+  "name": "PRODUCTS",
+  "columns": [
+   {
+    "name": "p_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "p_sku",
+    "type": "VARCHAR",
+    "size": "30",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "p_name",
+    "type": "VARCHAR",
+    "size": "120",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "p_category",
+    "type": "VARCHAR",
+    "size": "20",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "p_base_price",
+    "type": "DECIMAL",
+    "size": "12,2",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "p_size",
+    "type": "VARCHAR",
+    "size": "30",
+    "notNull": false,
+    "pk": false
+   },
+   {
+    "name": "p_color",
+    "type": "VARCHAR",
+    "size": "30",
+    "notNull": false,
+    "pk": false
+   },
+   {
+    "name": "p_price_adj",
+    "type": "DECIMAL",
+    "size": "12,2",
+    "notNull": true,
+    "pk": false
+   }
+  ],
+  "pk": [
+   "p_id"
+  ],
+  "unique": [
+   [
+    "p_sku"
+   ]
+  ],
+  "fks": []
+ },
+ "METALS": {
+  "name": "METALS",
+  "columns": [
+   {
+    "name": "m_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "m_name",
+    "type": "VARCHAR",
+    "size": "30",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "m_purity_grade",
+    "type": "VARCHAR",
+    "size": "15",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "m_fineness",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "m_sell_per_g",
+    "type": "DECIMAL",
+    "size": "12,2",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "m_buy_per_g",
+    "type": "DECIMAL",
+    "size": "12,2",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "m_effective_date",
+    "type": "DATE",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   }
+  ],
+  "pk": [
+   "m_id"
+  ],
+  "unique": [],
+  "fks": []
+ },
+ "JEWELRY_ITEMS": {
+  "name": "JEWELRY_ITEMS",
+  "columns": [
+   {
+    "name": "j_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "j_tag_no",
+    "type": "VARCHAR",
+    "size": "30",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "j_hallmark_no",
+    "type": "VARCHAR",
+    "size": "30",
+    "notNull": false,
+    "pk": false
+   },
+   {
+    "name": "j_gross_weight",
+    "type": "DECIMAL",
+    "size": "10,3",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "j_status",
+    "type": "VARCHAR",
+    "size": "15",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "p_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "m_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   }
+  ],
+  "pk": [
+   "j_id"
+  ],
+  "unique": [
+   [
+    "j_tag_no"
+   ]
+  ],
+  "fks": [
+   {
+    "col": "p_id",
+    "table": "PRODUCTS",
+    "refCol": "p_id"
+   },
+   {
+    "col": "m_id",
+    "table": "METALS",
+    "refCol": "m_id"
+   }
+  ]
+ },
+ "ITEM_STONES": {
+  "name": "ITEM_STONES",
+  "columns": [
+   {
+    "name": "st_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "st_name",
+    "type": "VARCHAR",
+    "size": "30",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "st_carat_weight",
+    "type": "DECIMAL",
+    "size": "8,3",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "st_clarity",
+    "type": "VARCHAR",
+    "size": "10",
+    "notNull": false,
+    "pk": false
+   },
+   {
+    "name": "st_color",
+    "type": "VARCHAR",
+    "size": "40",
+    "notNull": false,
+    "pk": false
+   },
+   {
+    "name": "j_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   }
+  ],
+  "pk": [
+   "st_id"
+  ],
+  "unique": [],
+  "fks": [
+   {
+    "col": "j_id",
+    "table": "JEWELRY_ITEMS",
+    "refCol": "j_id"
+   }
+  ]
+ },
+ "SALES": {
+  "name": "SALES",
+  "columns": [
+   {
+    "name": "sl_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "sl_invoice_no",
+    "type": "VARCHAR",
+    "size": "30",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "sl_date",
+    "type": "DATE",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "sl_discount",
+    "type": "DECIMAL",
+    "size": "12,2",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "c_id",
+    "type": "INT",
+    "size": null,
+    "notNull": false,
+    "pk": false
+   },
+   {
+    "name": "e_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "v_id",
+    "type": "INT",
+    "size": null,
+    "notNull": false,
+    "pk": false
+   }
+  ],
+  "pk": [
+   "sl_id"
+  ],
+  "unique": [
+   [
+    "sl_invoice_no"
+   ]
+  ],
+  "fks": [
+   {
+    "col": "c_id",
+    "table": "CUSTOMERS",
+    "refCol": "c_id"
+   },
+   {
+    "col": "e_id",
+    "table": "EMPLOYEES",
+    "refCol": "e_id"
+   },
+   {
+    "col": "v_id",
+    "table": "VISITS",
+    "refCol": "v_id"
+   }
+  ]
+ },
+ "SALE_LINES": {
+  "name": "SALE_LINES",
+  "columns": [
+   {
+    "name": "sll_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "sll_date",
+    "type": "DATE",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "sll_tag_no",
+    "type": "VARCHAR",
+    "size": "30",
+    "notNull": false,
+    "pk": false
+   },
+   {
+    "name": "sll_qty",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "sll_weight_g",
+    "type": "DECIMAL",
+    "size": "10,3",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "sll_applied_rate",
+    "type": "DECIMAL",
+    "size": "12,2",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "sll_making_charge",
+    "type": "DECIMAL",
+    "size": "12,2",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "sl_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "p_id",
+    "type": "INT",
+    "size": null,
+    "notNull": false,
+    "pk": false
+   }
+  ],
+  "pk": [
+   "sll_id"
+  ],
+  "unique": [],
+  "fks": [
+   {
+    "col": "sl_id",
+    "table": "SALES",
+    "refCol": "sl_id"
+   },
+   {
+    "col": "p_id",
+    "table": "PRODUCTS",
+    "refCol": "p_id"
+   }
+  ]
+ },
+ "PAYMENTS": {
+  "name": "PAYMENTS",
+  "columns": [
+   {
+    "name": "py_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "py_date",
+    "type": "DATE",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "py_method",
+    "type": "VARCHAR",
+    "size": "20",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "py_amount",
+    "type": "DECIMAL",
+    "size": "14,2",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "py_exchange_rate",
+    "type": "DECIMAL",
+    "size": "18,6",
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "sl_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": false
+   },
+   {
+    "name": "cu_code",
+    "type": "CHAR",
+    "size": "3",
+    "notNull": true,
+    "pk": false
+   }
+  ],
+  "pk": [
+   "py_id"
+  ],
+  "unique": [],
+  "fks": [
+   {
+    "col": "sl_id",
+    "table": "SALES",
+    "refCol": "sl_id"
+   },
+   {
+    "col": "cu_code",
+    "table": "CURRENCIES",
+    "refCol": "cu_code"
+   }
+  ]
+ },
+ "SUPPLIES": {
+  "name": "SUPPLIES",
+  "columns": [
+   {
+    "name": "s_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "p_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   }
+  ],
+  "pk": [
+   "s_id",
+   "p_id"
+  ],
+  "unique": [],
+  "fks": [
+   {
+    "col": "s_id",
+    "table": "SUPPLIERS",
+    "refCol": "s_id"
+   },
+   {
+    "col": "p_id",
+    "table": "PRODUCTS",
+    "refCol": "p_id"
+   }
+  ]
+ },
+ "INVOLVES": {
+  "name": "INVOLVES",
+  "columns": [
+   {
+    "name": "co_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "p_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   }
+  ],
+  "pk": [
+   "co_id",
+   "p_id"
+  ],
+  "unique": [],
+  "fks": [
+   {
+    "col": "co_id",
+    "table": "CUSTOMIZED_ORDERS",
+    "refCol": "co_id"
+   },
+   {
+    "col": "p_id",
+    "table": "PRODUCTS",
+    "refCol": "p_id"
+   }
+  ]
+ },
+ "CRAFTS": {
+  "name": "CRAFTS",
+  "columns": [
+   {
+    "name": "e_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   },
+   {
+    "name": "co_id",
+    "type": "INT",
+    "size": null,
+    "notNull": true,
+    "pk": true
+   }
+  ],
+  "pk": [
+   "e_id",
+   "co_id"
+  ],
+  "unique": [],
+  "fks": [
+   {
+    "col": "e_id",
+    "table": "EMPLOYEES",
+    "refCol": "e_id"
+   },
+   {
+    "col": "co_id",
+    "table": "CUSTOMIZED_ORDERS",
+    "refCol": "co_id"
+   }
+  ]
+ }
+}
